@@ -207,7 +207,7 @@ NFR-002, NFR-003, NFR-008, NFR-009 y NFR-014 condicionan los datos, la recuperac
 
 ## 6 Descripciones de los casos de uso
 
-**Estado de la especificación.** Las descripciones detalladas de UC-05 y UC-21 están pendientes de elaboración. Las actas aprobadas definen el comportamiento acordado y delimitan el alcance de estas descripciones.
+**Estado de la especificación.** Las descripciones detalladas de UC-05 y UC-21 se recogen en los apartados 6.1 y 6.2. Las actas aprobadas definen el comportamiento acordado y delimitan su alcance.
 
 **Alcance de las descripciones.** Las actas aprobadas de UC-05 y UC-21, v1.1, complementan el catálogo y concretan el siguiente alcance:
 
@@ -223,45 +223,140 @@ Los apartados 6.1 y 6.2 corresponden a las descripciones detalladas de UC-05 y U
 
 ### 6.1 Descripción detallada UC-05 — Actualizar perfil
 
-**Identificador y nombre del caso de uso:** UC-05
+**Identificador y nombre del caso de uso:** UC-05 · Actualizar perfil.
 
-**Objetivo:** Que el usuario modifique sus datos de contacto y preferencias alimentarias.
+**Objetivo:** actualizar los datos personales, de contacto y las preferencias del perfil propio.
 
-**Participantes:** Usuario registrado.
+**Participantes:** Usuario registrado, como actor principal. No se identifican actores de apoyo en este recorrido.
 
-**Precondiciones:** El usuario tiene una cuenta activa y tiene la sesión iniciada.
+**Precondiciones:** el usuario dispone de una cuenta activa y tiene una sesión iniciada. La validez de los nuevos datos se comprueba durante el caso de uso.
 
-**Inicio:** El usuario solicita modificar su perfil.
+**Inicio:** el usuario solicita actualizar su perfil.
 
-**Escenario principal de éxito:** 1. El sistema enseña los valores guardados exitosamente, 2. El usuario solicita cambiar los datos, 3. La persona solicita guardar los cambios., 4. El sistema comprueba que no haya datos vacios, 5. El sistema guarda todo, 6. El sistema da la confirmación de que se ha actualizado.
+**Escenario principal de éxito:**
 
-**Extensiones (flujos alternativos):** El usuario modifica sin guardar, Los cambios se descartan y se restauran o conservan los datos anteriores.
+1. El usuario solicita actualizar su perfil.
+2. El sistema presenta los datos actuales y distingue los valores editables de los que permanecen fijos.
+3. El usuario modifica los valores permitidos.
+4. El usuario solicita guardar los cambios.
+5. El sistema comprueba los datos según las reglas del acta.
+6. El sistema guarda conjuntamente los cambios en el perfil.
+7. El sistema confirma la actualización.
 
-**Postcondiciones:** Éxito, todo ocurre como tiene que ocurrir. Error o cancelación.
+**Extensiones (flujos alternativos):**
 
-**Reglas y NFR pertinentes:** UR03: El usuario podrá gestionar su perfil en la plataforma, actualizando datos personales y de contacto cuando lo requiera.  FR-019: El sistema debe permitir a los usuarios editar su información personal y preferencias desde su perfil en cualquier momento posterior al registro, con excepción del alias y del correo electrónico.
+**5.a. Falta un dato obligatorio o un dato no cumple su formato:**
+
+1. El sistema identifica los campos afectados y explica la corrección necesaria.
+2. El sistema conserva los valores introducidos y no guarda ningún cambio.
+3. El usuario corrige los datos.
+4. El flujo vuelve al paso 4.
+
+**\*.a. El usuario cancela antes de guardar:**
+
+1. El sistema descarta los cambios de la edición.
+2. El perfil conserva los valores guardados anteriormente.
+3. El caso de uso termina sin actualizar el perfil.
+
+**6.a. El sistema no puede guardar:**
+
+1. El sistema informa de que la actualización no se ha completado.
+2. Los datos guardados permanecen sin cambios y se conservan los valores introducidos.
+3. Si el usuario solicita reintentar el guardado, el flujo vuelve al paso 4. Si decide cancelar, se aplica la extensión \*.a.
+
+**Postcondiciones:** con éxito, el perfil contiene los cambios guardados y el usuario recibe la confirmación. El alias y el correo electrónico mantienen sus valores. Si los datos son inválidos, el guardado falla o el usuario cancela, el perfil conserva los valores anteriores; no queda una actualización parcial.
+
+**Reglas y NFR pertinentes:** UR-03, FR-019 y NFR-010, conforme al [respaldo del apartado 5](#5-respaldo-en-los-requisitos), y [acta de UC-05](../captura/acta-acuerdos-uc-05-actualizar-perfil.md), apartado 2. Se pueden modificar el nombre completo, el teléfono, la dirección postal y las preferencias dietéticas. El alias y el correo electrónico son de consulta. El nombre y el teléfono son obligatorios; los valores formados solo por espacios se consideran vacíos y el teléfono admite los prefijos internacionales previstos para el registro. La dirección y las preferencias son opcionales; se pueden seleccionar ninguna, una o varias de estas preferencias: vegana, sin gluten y baja en carbohidratos. Estas preferencias no modifican datos de salud ni alergias.
+
+**Preguntas abiertas:** no se requieren preguntas adicionales para el comportamiento cubierto por el acta. Cualquier discrepancia nueva entre las fuentes deberá registrarse antes de ampliar el recorrido.
 
 ### 6.2 Descripción detallada UC-21 — Buscar recetas
 
-**Identificador y nombre del caso de uso:**  UC-21 · Buscar recetas
+**Identificador y nombre del caso de uso:** UC-21 · Buscar recetas.
 
-**Objetivo:** El usuario quiere localizar una receta que cumpla sus criterios y consultar sus detalles.
+**Objetivo:** localizar una receta que cumpla los criterios del usuario y consultar su detalle.
 
-**Participantes:** El usuario
+**Participantes:** Usuario registrado, como actor principal. No se identifican actores de apoyo en este recorrido.
 
-**Precondiciones:** El usuario tiene una cuenta activa y tiene la sesión iniciada. El usuario debe disponer de conexión a internet o a la base de datos.
+**Precondiciones:** el usuario está registrado y tiene una sesión iniciada. La existencia de recetas coincidentes se comprueba al ejecutar la búsqueda.
 
-**Inicio:** El usuario pulsa el buscador.
+**Inicio:** el usuario solicita buscar recetas.
 
-**Escenario principal de éxito:** 1. El sistema muestra la barra de búsqueda, 2. El usuario pulsa sobre la barra o lupa, 3. El usuario escribe los criterios de búsqueda, 4. El usuario confirma y pide al sistema buscar coincidencias, 5. El sistema busca por los datos coincidencias, 6. El sistema muestra todas las recetas coincidentes.
+**Escenario principal de éxito:** parte de una búsqueda por ingrediente que obtiene resultados.
 
-**Extensiones (flujos alternativos):** El usuario pone los criterios de búsqueda pero no le da a buscar, se descartan los criterios y se cierra el buscador. El sistema no encuentra nada y no se muestra nada, pero si se guardan los criterios de búsqueda.
+1. El usuario solicita buscar recetas.
+2. El sistema permite indicar los criterios de búsqueda.
+3. El usuario selecciona un ingrediente que desea encontrar.
+4. El usuario solicita ejecutar la búsqueda.
+5. El sistema comprueba que los criterios pueden aplicarse.
+6. El sistema obtiene las recetas que cumplen los criterios, conforme al acta.
+7. El sistema presenta las vistas previas en el orden establecido en el acta.
+8. El usuario selecciona una receta.
+9. El sistema presenta su detalle.
+10. El caso de uso finaliza.
 
-**Postcondiciones:** 1.El usuario encuuentra la receta que busca. 2.Si el sistema no encuentra la receta, informa del problema. No presenta el fallo como una búsqueda sin resultados y se conserva la última búsqueda
+**Extensiones (flujos alternativos):**
 
-**Reglas y NFR pertinentes:** UR-08	El usuario podrá buscar recetas en la plataforma utilizando palabras clave, filtros avanzados (ingredientes, tiempo de preparación, nivel de dificultad) y categorías específicas (tipo de comida o restricciones dietéticas). FR-085	El sistema debe permitir al usuario buscar recetas mediante palabras clave o frases en un campo de búsqueda dedicado. FR-086	El sistema debe permitir buscar recetas por ingredientes seleccionados, mostrando solo las que los contengan.
+**3.a. El usuario busca mediante una palabra o frase:**
 
-**Preguntas abiertas:** Aparece una barra de búsqueda o una lupa, en que lugar aparecerá.
+1. El usuario introduce el texto de búsqueda en lugar de seleccionar un ingrediente.
+2. El flujo continúa en el paso 4. En el paso 6, el sistema busca el texto en el título o en la descripción breve, sin distinguir mayúsculas ni tildes. Una frase debe aparecer seguida y en el mismo orden.
+
+**3.b. El usuario excluye ingredientes:**
+
+1. El usuario selecciona los ingredientes que desea excluir.
+2. El flujo continúa en el paso 4. En el paso 6, el sistema excluye las recetas que contengan alguno de esos ingredientes.
+
+**3.c. El usuario combina criterios:**
+
+1. El usuario indica varios de los criterios contemplados en el acta.
+2. El flujo continúa en el paso 4. En el paso 6, cada receta debe cumplir todos los criterios indicados.
+
+**5.a. No se ha indicado ningún criterio:**
+
+1. El sistema solicita al menos un criterio y no ejecuta la búsqueda.
+2. El flujo vuelve al paso 3.
+
+**5.b. Un ingrediente se ha incluido y excluido a la vez:**
+
+1. El sistema señala el conflicto, conserva los criterios y no ejecuta la búsqueda.
+2. El usuario corrige la selección.
+3. El flujo vuelve al paso 4.
+
+**6.a. La búsqueda no obtiene resultados:**
+
+1. El sistema informa de que no hay resultados y conserva los criterios.
+2. Si el texto admite una corrección ortográfica, la propone; en otro caso, muestra alternativas relacionadas cuando dispone de ellas. Si no hay sugerencias, lo indica. Las sugerencias se presentan separadas de los resultados y conservan los ingredientes excluidos.
+3. Si el usuario acepta una sugerencia, el sistema presenta los criterios propuestos. Solo si el usuario solicita ejecutar otra búsqueda, el flujo vuelve al paso 5.
+4. Si el usuario modifica los criterios por su cuenta, el flujo vuelve al paso 3. Si decide terminar, el caso finaliza sin consultar una receta.
+
+**6.b. El sistema no puede completar la búsqueda:**
+
+1. El sistema informa del fallo, sin presentarlo como ausencia de resultados, y conserva los criterios.
+2. Si el usuario solicita reintentar, el flujo vuelve al paso 5. Si decide terminar, el caso finaliza sin obtener nuevos resultados.
+
+**7.a. Falta una imagen o no hay valoraciones:**
+
+1. El sistema presenta la vista previa con «Sin imagen» o «Sin valoraciones», según corresponda; no muestra un promedio de cero.
+2. El flujo continúa en el paso 8.
+
+**9.a. El usuario vuelve a los resultados:**
+
+1. El sistema presenta los resultados de la última búsqueda y conserva sus criterios y su orden.
+2. El usuario puede seleccionar otra receta y continuar en el paso 8, o modificar los criterios y volver al paso 3.
+
+**9.b. El sistema no puede cargar el detalle:**
+
+1. El sistema informa del fallo y conserva los criterios de la búsqueda.
+2. Si el usuario solicita reintentar, el sistema vuelve a intentar el paso 9. Si decide terminar, el caso finaliza sin consultar ese detalle.
+
+**Postcondiciones:** con éxito, el usuario ha consultado los resultados de una búsqueda y el detalle de una receta seleccionada. Si no obtiene resultados o se produce un fallo, conoce la situación que impidió completar la consulta. Esta descripción no incorpora el registro del historial ni otras modificaciones de datos.
+
+**Reglas y NFR pertinentes:** UR-08; FR-085, FR-086, FR-087, FR-089, FR-099, FR-102 y FR-119; y NFR-004, NFR-005 y NFR-010, conforme al [respaldo del apartado 5](#5-respaldo-en-los-requisitos). Se aplican el [acta de UC-21](../captura/acta-acuerdos-uc-21-buscar-recetas.md), apartado 2, y el [plan de E2](../planificacion/plan-iteracion-e2.md#44-búsqueda-y-consulta-de-recetas), apartado 4.4. Los ingredientes se seleccionan entre los nombres disponibles; todos los incluidos deben estar presentes y ninguno de los excluidos puede aparecer. Solo se muestran recetas publicadas y validadas, ordenadas por fecha de publicación descendente. Cada vista previa incluye título, imagen, calificación promedio y descripción breve, con las indicaciones previstas cuando faltan imagen o valoraciones. El detalle muestra título, imagen si existe, ingredientes, instrucciones, tiempo de cocción, porciones, alias del autor e insignia de validación; FR-056, FR-066 y FR-192 respaldan esos datos. El catálogo no contiene un FR específico para consultar el detalle. No se aplican automáticamente las alergias del perfil.
+
+**Preguntas abiertas:** no se requieren preguntas adicionales para el comportamiento cubierto por el acta. La ausencia de un FR específico para la consulta del detalle queda registrada en el respaldo del modelo; no se resuelve atribuyendo esa función a un requisito distinto.
+
+![Diagrama de actividad de UC-21 · Buscar recetas](imagenes/actividad-buscar-recetas-uc21.png)
 
 ## 7 Continuidad entre iteraciones
 
